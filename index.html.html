@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Pandit — Professional ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blueprint-navy:#122d4a;
+    --blueprint-navy-deep:#0b1e33;
+    --cyanotype-line:#7fb8d6;
+    --paper:#f3efe3;
+    --paper-dim:#e9e2cf;
+    --ink:#1c2a33;
+    --safety-orange:#d9612c;
+    --safety-orange-dim:#b94f22;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Source Serif 4', Georgia, serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--blueprint-navy);
+    color:var(--paper);
+    font-family:var(--serif);
+    line-height:1.6;
+  }
+  /* Blueprint grid background */
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(127,184,214,0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,184,214,0.09) 1px, transparent 1px),
+      linear-gradient(rgba(127,184,214,0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,184,214,0.16) 1px, transparent 1px);
+    background-size:10px 10px, 10px 10px, 50px 50px, 50px 50px;
+    background-color:var(--blueprint-navy);
+  }
+  a{color:var(--safety-orange);}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:var(--blueprint-navy-deep);
+    border-bottom:1px solid rgba(127,184,214,0.35);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 24px; height:56px;
+    font-family:var(--mono);
+  }
+  .nav-title{font-size:13px; letter-spacing:0.08em; color:var(--cyanotype-line); text-decoration:none;}
+  .nav-links{display:flex; gap:0; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    display:block; padding:0 14px; height:56px; line-height:56px;
+    color:var(--paper); text-decoration:none; font-size:11px; letter-spacing:0.06em;
+    border-left:1px solid rgba(127,184,214,0.2);
+    transition:background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover{background:rgba(127,184,214,0.12); color:var(--cyanotype-line);}
+  .nav-links li:first-child a{border-left:none;}
+
+  main{padding-top:56px;}
+
+  /* SHEET = section styled like a drawing sheet */
+  .sheet{
+    min-height:100vh;
+    padding:90px 6vw 60px;
+    position:relative;
+    border-bottom:2px solid rgba(127,184,214,0.3);
+  }
+  .sheet-index{
+    position:absolute; top:70px; right:6vw;
+    font-family:var(--mono); font-size:11px; color:var(--cyanotype-line);
+    letter-spacing:0.1em; text-align:right; opacity:0.85;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.18em;
+    color:var(--safety-orange); text-transform:uppercase; margin-bottom:10px;
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:600; color:var(--paper); margin-top:0;}
+  h2{font-size:clamp(28px,4vw,44px); border-bottom:1px dashed rgba(127,184,214,0.4); padding-bottom:14px; margin-bottom:28px;}
+  h3{font-size:20px; color:var(--cyanotype-line); font-family:var(--mono); font-weight:500; letter-spacing:0.02em;}
+  .max{max-width:920px;}
+
+  /* Title block, like on real engineering drawings */
+  .title-block{
+    border:1px solid var(--cyanotype-line);
+    display:inline-grid; grid-template-columns:repeat(4,auto);
+    font-family:var(--mono); font-size:11px; margin-top:36px;
+  }
+  .title-block div{
+    padding:8px 16px; border-right:1px solid rgba(127,184,214,0.4); border-bottom:1px solid rgba(127,184,214,0.4);
+  }
+  .title-block div:last-child{border-right:none;}
+  .title-block .label{color:var(--cyanotype-line); font-size:9px; letter-spacing:0.08em; display:block; margin-bottom:3px;}
+
+  /* Paper card for readable long-form content */
+  .card{
+    background:var(--paper); color:var(--ink);
+    padding:32px 36px; border-radius:2px; margin:24px 0;
+    box-shadow:0 4px 24px rgba(0,0,0,0.25);
+  }
+  .card h3{color:var(--safety-orange-dim);}
+  .card p, .card li{color:var(--ink);}
+  .card a{color:var(--safety-orange-dim); font-weight:600;}
+
+  /* Draft stamp — echoes real blueprint "preliminary" stamps */
+  .stamp{
+    display:inline-block; border:2px solid var(--safety-orange);
+    color:var(--safety-orange); font-family:var(--mono); font-size:11px;
+    letter-spacing:0.12em; padding:6px 12px; transform:rotate(-2deg);
+    margin-bottom:18px; text-transform:uppercase; background:rgba(217,97,44,0.06);
+  }
+
+  .hero{display:flex; flex-direction:column; justify-content:center; min-height:100vh; padding-top:56px;}
+  .hero h1{font-size:clamp(44px,9vw,110px); line-height:0.95; margin:14px 0; letter-spacing:-0.01em;}
+  .hero .role{font-family:var(--mono); font-size:clamp(14px,2vw,20px); color:var(--cyanotype-line); letter-spacing:0.04em;}
+  .hero .lede{max-width:640px; font-size:18px; margin-top:22px; color:#d7e6ef;}
+  .dim-line{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; color:var(--cyanotype-line); margin:30px 0 10px;}
+  .dim-line::before, .dim-line::after{content:""; flex:1; height:1px; background:rgba(127,184,214,0.4);}
+
+  .rail-divider{
+    height:2px; margin:40px 0;
+    background-image:repeating-linear-gradient(90deg, var(--cyanotype-line) 0 20px, transparent 20px 34px);
+    opacity:0.6;
+  }
+
+  /* Two-col grid for strengths/areas, competencies */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr;}}
+
+  .pill-list{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px;}
+  .pill-list li{
+    font-family:var(--mono); font-size:12px; background:rgba(127,184,214,0.12);
+    border:1px solid rgba(127,184,214,0.4); color:var(--cyanotype-line);
+    padding:6px 12px; border-radius:2px;
+  }
+
+  .cv-block h4{font-family:var(--mono); font-size:13px; letter-spacing:0.05em; color:var(--safety-orange-dim); text-transform:uppercase; margin:26px 0 8px;}
+  .cv-block .role-line{display:flex; justify-content:space-between; font-family:var(--mono); font-size:13px; color:#6d6153; margin-bottom:6px; flex-wrap:wrap; gap:6px;}
+  .cv-block ul{margin:6px 0 0; padding-left:20px;}
+  .cv-block li{margin-bottom:5px; font-size:15px;}
+
+  .journal{margin-bottom:30px;}
+  .journal .meta{font-family:var(--mono); font-size:11px; color:#7a6d5c; letter-spacing:0.05em; margin-bottom:8px;}
+
+  footer{
+    background:var(--blueprint-navy-deep); text-align:center; padding:40px 20px;
+    font-family:var(--mono); font-size:12px; color:var(--cyanotype-line);
+  }
+
+  ::selection{background:var(--safety-orange); color:#fff;}
+
+  @media(max-width:640px){
+    .nav-links{display:none;}
+    .sheet{padding:80px 5vw 40px;}
+    .card{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-title">V. PANDIT — SHEET SET / EPORTFOLIO</a>
+  <ul class="nav-links">
+    <li><a href="#home">00 · HOME</a></li>
+    <li><a href="#bio">01 · WHO I AM</a></li>
+    <li><a href="#project">02 · PROJECT WORK</a></li>
+    <li><a href="#dev">03 · DEVELOPMENT</a></li>
+    <li><a href="#reflect">04 · REFLECTIONS</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- SHEET 00 — HOME -->
+<section id="home" class="sheet grid-bg hero">
+  <div class="eyebrow">Sheet 00 — Cover</div>
+  <div class="role">Permanent Way &amp; Civil Engineer&nbsp;→&nbsp;Business Leader-in-progress</div>
+  <h1>Vishal<br>Pandit</h1>
+  <p class="lede">Five years keeping trains running safely at speed across live rail corridors in India. Now building the business and leadership skills, through a Master of Management in Auckland, to carry that same discipline into infrastructure management in New Zealand.</p>
+  <div class="title-block">
+    <div><span class="label">Location</span>Auckland, NZ</div>
+    <div><span class="label">Status</span>Student Visa · Part-time eligible</div>
+    <div><span class="label">Field</span>Civil &amp; Rail Infrastructure</div>
+    <div><span class="label">Rev.</span>2026</div>
+  </div>
+</section>
+
+<!-- SHEET 01 — BIOGRAPHICAL -->
+<section id="bio" class="sheet grid-bg">
+  <div class="sheet-index">SHEET 01 / 05<br>WHO I AM</div>
+  <div class="eyebrow">Biographical</div>
+  <h2>Introduction &amp; Self-Evaluation</h2>
+
+  <div class="card max">
+    <h3>Personal Introduction</h3>
+    <p>I'm Vishal Pandit, a civil and rail infrastructure engineer with just over five years' experience on Indian Railways' permanent way and civil works teams. My work has sat at the sharp end of infrastructure: live track corridors, night maintenance blocks, and time-bound possession windows where safety and precision aren't negotiable. I currently hold a student visa in Auckland, New Zealand, where I'm completing a Master of Management at ICL Graduate Business School, and I'm available for part-time work now with full-time availability during academic breaks.</p>
+
+    <h3 style="margin-top:26px;">Career Aspirations</h3>
+    <p>My purpose in undertaking the MM is to translate hands-on technical leadership — the kind you build leading twenty track maintainers through a maintenance block — into the language and frameworks of formal business management. I want to move from being the engineer who executes the plan to the manager who designs it: eventually stepping into a project or infrastructure management role within New Zealand's civil and rail sector, where my field experience and my new business training can work together.</p>
+
+    <h3 style="margin-top:26px;">Self-Evaluation</h3>
+    <span class="stamp">Preliminary draft — personalize before submission</span>
+    <p>Using the Whetten &amp; Cameron managerial competencies lens as a starting frame, here's an honest first pass at where I'm strong and where I still need to grow:</p>
+    <div class="two-col">
+      <div>
+        <h4 style="font-family:var(--mono); font-size:13px; color:var(--safety-orange-dim); text-transform:uppercase;">Strengths</h4>
+        <ul>
+          <li><strong>Performing under pressure:</strong> comfortable making fast, correct calls in safety-critical, time-boxed environments.</li>
+          <li><strong>Data-driven problem solving:</strong> track record of using measurement (track geometry data, defect rates) to drive real improvement, not guesswork.</li>
+          <li><strong>Hands-on team leadership:</strong> used to leading crews directly, by example, in physically demanding conditions.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--mono); font-size:13px; color:var(--safety-orange-dim); text-transform:uppercase;">Areas for Development</h4>
+        <ul>
+          <li><strong>Formal delegation &amp; people management:</strong> my leadership so far has been task-and-crew based; I want to build structured, theory-backed people-management skills.</li>
+          <li><strong>Business communication:</strong> translating engineering outcomes into the language stakeholders, investors, or non-technical managers use.</li>
+          <li><strong>Strategic &amp; digital fluency:</strong> broadening from field operations into planning, analytics, and organisational strategy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px;">LinkedIn Profile</h3>
+    <p><a href="https://www.linkedin.com/in/vishal-pandit-57a362a6/" target="_blank" rel="noopener">linkedin.com/in/vishal-pandit-57a362a6</a> — full profile summary, education, work history and skills.</p>
+
+    <h3 style="margin-top:26px;">Contact</h3>
+    <p>Email: <a href="mailto:vpandit200@gmail.com">vpandit200@gmail.com</a> &nbsp;·&nbsp; Phone: 022 656 0811 &nbsp;·&nbsp; Auckland, New Zealand<br>Open to networking, collaboration, and part-time opportunities in civil/rail infrastructure — feel free to reach out.</p>
+  </div>
+</section>
+
+<!-- SHEET 02 — PROJECT WORK -->
+<section id="project" class="sheet grid-bg">
+  <div class="sheet-index">SHEET 02 / 05<br>PROJECT WORK</div>
+  <div class="eyebrow">Project Work</div>
+  <h2>Track Defect Reduction &amp; Speed Upgrade Programme</h2>
+  <span class="stamp">Preliminary draft — personalize before submission</span>
+
+  <div class="card max">
+    <h3>The Challenge</h3>
+    <p>As Junior Engineer on a Permanent Way team at Indian Railways, I was responsible for a section of track carrying regular high-speed passenger and freight traffic, running at a maximum permissible speed of 110 km/h. The track was showing a high rate of geometry flaws — irregularities in gauge, alignment, cross-level, twist and longitudinal level — which both limited speed and created ongoing safety risk. The task/challenge was to bring the track back within tolerance, safely, and build the case to raise the section's speed limit, all without disrupting the live operating schedule.</p>
+
+    <h3 style="margin-top:22px;">My Role</h3>
+    <p>I led a team of 20 track maintainers, planning and directing the work within short, tightly controlled maintenance blocks — the only windows we had access to the live corridor. I was responsible for prioritising which sections to treat first based on defect severity, coordinating machine-assisted works, and making sure every block met safety and traffic-control requirements.</p>
+
+    <h3 style="margin-top:22px;">Approach</h3>
+    <ul>
+      <li>Surveyed and ranked over 50 km of track by geometry defect severity, to target the highest-risk sections first</li>
+      <li>Used deep and shallow ballast screening to restore formation quality while cutting ballast material needed by roughly 5%</li>
+      <li>Deployed on-track machinery — Track Tamping Machines, Ballast Cleaning Machines, Dynamic Track Stabilisers, and Rail Grinding Machines — sequencing their use to grind 20 km of track in a single 2-hour block with minimal wasted time</li>
+      <li>Coordinated sleeper replacement and rail-joint maintenance in parallel to reduce the manpower needed for ongoing upkeep</li>
+      <li>Ran continuous toolbox talks and hazard identification with the crew before every block, given the live-corridor risk</li>
+    </ul>
+
+    <h3 style="margin-top:22px;">Outcomes</h3>
+    <ul>
+      <li>Reduced track flaws by roughly 70% within three months, fully within safety and traffic-block requirements</li>
+      <li>Enabled a permissible speed increase on the section from 110 km/h to 130 km/h</li>
+      <li>Cut ballast requirement by ~5% and overall project cost by ~2% through smarter screening and machine sequencing</li>
+      <li>Reduced ongoing manpower needs through better-coordinated sleeper and joint maintenance</li>
+    </ul>
+    <p style="margin-top:18px;">This project is the clearest example I can point to of what I want to bring into business management: using data to prioritise, coordinating limited resources under real constraints, and delivering a measurable result that mattered to both safety and the bottom line.</p>
+  </div>
+</section>
+
+<!-- SHEET 03 — PROFESSIONAL DEVELOPMENT -->
+<section id="dev" class="sheet grid-bg">
+  <div class="sheet-index">SHEET 03 / 05<br>PROFESSIONAL DEVELOPMENT</div>
+  <div class="eyebrow">Professional Development</div>
+  <h2>Learning Goals &amp; CV</h2>
+
+  <div class="card max">
+    <h3>Personal &amp; Professional Learning Goals (PPLG)</h3>
+    <span class="stamp">Preliminary draft — personalize before submission</span>
+    <div class="two-col">
+      <div>
+        <h4 style="font-family:var(--mono); font-size:13px; color:var(--safety-orange-dim); text-transform:uppercase;">Personal Learning Goals</h4>
+        <ul>
+          <li>Build structured leadership and delegation skills, beyond hands-on crew leadership</li>
+          <li>Develop stronger business communication — writing and presenting for non-technical stakeholders</li>
+          <li>Grow digital and data-analytics fluency for business decision-making</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--mono); font-size:13px; color:var(--safety-orange-dim); text-transform:uppercase;">Professional Learning Goals</h4>
+        <ul>
+          <li>Secure part-time, then full-time, work in NZ civil/rail infrastructure within the next 12 months</li>
+          <li>Move into a project or infrastructure management position within 2–3 years of graduating</li>
+          <li>Build a professional network in NZ infrastructure (e.g. industry bodies, alumni, LinkedIn connections) and pursue relevant certifications as opportunities arise</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card max cv-block">
+    <h3>Curriculum Vitae</h3>
+    <p style="margin-top:-6px; color:#6d6153; font-size:14px;">Auckland, New Zealand &nbsp;·&nbsp; 022 656 0811 &nbsp;·&nbsp; vpandit200@gmail.com &nbsp;·&nbsp; Student visa, part-time eligible</p>
+
+    <h4>Professional Profile</h4>
+    <p>Performance-driven civil and Permanent Way (rail) engineering professional with over five years' experience across track superstructure, formation maintenance, and civil infrastructure works with Indian Railways. Proven record of improving track speed, reducing defect rates, and cutting material and project costs while leading crews under safety-critical, time-bound conditions. Currently completing a Master of Management in Auckland, building on strong technical foundations with formal business and leadership training. Seeking part-time opportunities in New Zealand civil/rail infrastructure, with full-time availability during academic breaks.</p>
+
+    <h4>Core Competencies</h4>
+    <ul class="pill-list" style="margin-top:6px;">
+      <li>Track geometry &amp; defect detection</li>
+      <li>Earthworks &amp; drainage</li>
+      <li>Subgrade &amp; embankment stabilisation</li>
+      <li>On-track machinery (TTM/BCM/DTS/RGM)</li>
+      <li>Crew leadership</li>
+      <li>Health &amp; safety compliance</li>
+      <li>Cost &amp; resource optimisation</li>
+    </ul>
+
+    <h4>Professional Experience</h4>
+    <div class="role-line"><span><strong>Indian Railways</strong> — Junior Engineer, Permanent Way &amp; Civil/Building Works</span><span>Aug 2020 – Mar 2026</span></div>
+    <ul>
+      <li>Led a team of 20 track maintainers within limited-resource, time-bound possession blocks</li>
+      <li>Monitored track geometry (gauge, alignment, cross-level, twist, longitudinal level) across 50+ km of track, raising permissible speed from 110 to 130 km/h</li>
+      <li>Reduced track flaws by 70% within three months while maintaining full safety and traffic-block compliance</li>
+      <li>Cut ballast requirement by 5% and project cost by 2% through optimised deep/shallow screening</li>
+      <li>Coordinated sleeper replacement and rail-joint maintenance, reducing manpower needs while preserving safe high-speed running</li>
+      <li>Operated and oversaw on-track machinery: Track Tamping Machines, Ballast Cleaning Machines, Dynamic Track Stabilisers, and Rail/Switch Grinding Machines (20 km ground within a single 2-hour block)</li>
+      <li>Supported civil/building works: site preparation, formwork, concrete pouring and curing, scaffold installation and safety checks, excavation/trenching/backfill supervision, subgrade compaction, and embankment stabilisation</li>
+      <li>Worked rotating shifts including nights; consistent health &amp; safety compliance, toolbox talks, and hazard identification</li>
+    </ul>
+
+    <h4>Education</h4>
+    <ul>
+      <li><strong>Master of Management</strong> — ICL Graduate Business School, Auckland, NZ (2026, in progress)</li>
+      <li><strong>M.Tech, Structural Engineering</strong> — National Institute of Technology, Uttarakhand, India (2018–2020)</li>
+      <li><strong>B.Tech, Civil Engineering</strong> — Delhi Technological University, India (2012–2016)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SHEET 04 — REFLECTIVE LEARNING -->
+<section id="reflect" class="sheet grid-bg">
+  <div class="sheet-index">SHEET 04 / 05<br>REFLECTIVE LEARNING</div>
+  <div class="eyebrow">Reflective Learning</div>
+  <h2>Journals &amp; Peer Feedback</h2>
+  <span class="stamp">Preliminary draft — personalize before submission</span>
+  <p class="max" style="color:#d7e6ef;">Five reflective posts on specific learnings from my ICL courses so far, plus one post reflecting on peer feedback. Drafted as a starting point — to be replaced with my own words and specific course references before final submission.</p>
+
+  <div class="card max">
+    <div class="journal">
+      <div class="meta">POST 01 — SYSTEMS THINKING &amp; BUSINESS PROFESSIONALISM</div>
+      <p>One of the most useful ideas from this course was viewing an organisation as a system of interdependent parts rather than a set of isolated functions. Coming from an engineering background, I was used to systems thinking in a technical sense — how one part of a rail corridor affects another — but applying the same lens to business professionalism, ethics, culture and reputation as interconnected "moving parts" was new to me. It reframed how I think about decisions at work: a change in one area (say, a cost-cutting decision) ripples into safety culture, staff morale and public reputation, just as a change in ballast specification ripples into speed limits and maintenance cost downstream. Going forward, I plan to apply this by deliberately mapping out second-order effects before making operational recommendations, rather than optimising a single metric in isolation.</p>
+    </div>
+    <div class="journal">
+      <div class="meta">POST 02 — ETHICS, PRIVACY &amp; DIGITAL FOOTPRINT</div>
+      <p>This course pushed me to think seriously, for the first time, about my own digital footprint and online reputation as a professional asset, not just a personal one. In my previous field-based role, my "professional record" was largely physical — inspection reports, safety logs, performance data. Learning how visible and permanent digital actions and profiles are — and how they shape how employers, colleagues and business partners perceive you before you even meet — was a genuinely useful shift. Practically, this meant properly building out my LinkedIn profile for the first time, being more deliberate about what I post and how I present my rail and construction background online, and thinking about data privacy obligations I'll need to understand as I move into more office/management-facing roles in New Zealand.</p>
+    </div>
+    <div class="journal">
+      <div class="meta">POST 03 — STAKEHOLDER ENGAGEMENT &amp; RELATIONSHIP MANAGEMENT</div>
+      <p>Learning structured frameworks for stakeholder mapping and engagement gave language to something I'd only ever done instinctively in the field — managing relationships between supervisors, tradespeople, safety officers and contractors during a maintenance block. Seeing it formalised (identifying stakeholder interest and influence, tailoring communication accordingly) helped me realise how much value there is in doing this deliberately rather than reactively. I intend to apply this directly in my career transition: mapping out the key stakeholders in NZ infrastructure organisations I want to work with, and being intentional about how and when I engage recruiters, industry contacts, and potential employers, rather than networking only when I need something.</p>
+    </div>
+    <div class="journal">
+      <div class="meta">POST 04 — ORGANISATIONAL CULTURE &amp; COMMUNICATION</div>
+      <p>Studying how organisational culture forms and is reinforced through everyday communication helped me look back critically at the safety culture I worked within at Indian Railways — how toolbox talks, hierarchy, and shared rituals (like pre-block safety checks) shaped behaviour more than formal policy documents did. It made me appreciate that culture isn't a poster on a wall; it's built through repeated, consistent communication and behaviour from leadership. This is directly useful as I think about the kind of manager I want to become: someone who builds safety and quality culture through consistent daily practice, not just top-down rules — something I plan to carry into any future team leadership role in New Zealand.</p>
+    </div>
+    <div class="journal">
+      <div class="meta">POST 05 — GLOBAL CHANGE &amp; SUSTAINABLE INFRASTRUCTURE</div>
+      <p>Exploring global change and disruption in the context of business professionalism connected directly to trends I've seen firsthand — resource optimisation, sustainability pressure, and the push to do more with less (echoed in my own project work reducing ballast use and material cost). This course helped me see these operational pressures as part of a much bigger global pattern around sustainable business practice, rather than just local cost-cutting. I plan to apply this by looking specifically at how New Zealand's infrastructure sector is responding to sustainability and climate pressures, and positioning my own experience — in resource-efficient rail maintenance — as directly relevant to that global shift.</p>
+    </div>
+    <div class="rail-divider"></div>
+    <div class="journal">
+      <div class="meta">PEER EVALUATION POST</div>
+      <p>Feedback from classmates on group assignments and presentations this trimester consistently pointed to the same pattern: my technical and analytical contributions were strong, but my communication style leaned toward being direct and task-focused — useful in a safety-critical field environment, less so in a collaborative academic or business discussion where more open-ended input is expected. One peer specifically noted that I tended to present conclusions rather than invite discussion during group work. Reflecting on this, I recognise it as a genuine carryover from a work environment where clear, fast direction is often necessary for safety. Since receiving this feedback, I've made a deliberate effort in subsequent group tasks to ask more open questions before offering my own view, and to explicitly invite alternative perspectives before we finalise a group position. It's an ongoing adjustment, but one I see as directly tied to the "formal people management" development area I identified in my self-evaluation above.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  VISHAL PANDIT — EPORTFOLIO — SHEET SET 00–04 — AUCKLAND, NEW ZEALAND, 2026
+</footer>
+
+</body>
+</html>
